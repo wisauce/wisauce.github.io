@@ -3,7 +3,7 @@ export const profile = {
   name: 'Wisa Ahmaduta Dinutama',
   role: 'Information Systems and Technology Student',
   shortName: 'Wisa',
-  educationIntro: 'an Information Systems and Technology student at ITB.',
+  educationIntro: 'an Information Systems and Technology student at ITB',
   intro: 'I train AI models and build software.',
   bio: 'I work across applied AI, data science, and software engineering, with experience in document intelligence, computer vision, and agentic systems. I enjoy taking a problem from technical feasibility to a working product.',
   email: 'wiseowisa@gmail.com',

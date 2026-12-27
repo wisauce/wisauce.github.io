@@ -67,7 +67,6 @@ h1 {
 h1 strong { font-weight: 900; }
 .intro p { margin-top: 28px; font-size: clamp(18px, 1.55vw, 23px); max-width: 25em; letter-spacing: -.024em; line-height: 1.42; }
 .actions { gap: 14px; margin-top: 30px; }
-.intro .hero-credentials { font: 13px/1.6 var(--mono); margin-top: 14px; max-width: 42em; }
 .photo img { image-rendering: pixelated; }
 .spark {
   position: absolute;
