@@ -1,11 +1,151 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import Projects from '../components/Projects.astro';
+import Resume from '../components/Resume.astro';
+import PhotoCredits from '../components/PhotoCredits.astro';
+import Monitor from '../components/Monitor.astro';
+import { loadChannels } from '../lib/channels';
+import { profile, background, achievements } from '../data/portfolio';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const channels = await loadChannels();
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
-
 <Layout>
-	<Welcome />
+  <div class="page" id="top">
+    <header>
+      <a class="brand" href="#top">
+        <img src={`${base}/favicon.svg`} width="36" height="36" alt="" />
+        {profile.name}
+      </a>
+      <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Navigation">
+        <Icon name="menu" size={26} />
+        <Icon name="close" size={26} />
+      </button>
+      <nav id="nav" aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <button class="button" data-dialog="resume" aria-haspopup="dialog">
+          Résumé <Icon name="arrow" size={17} />
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" aria-label="Introduction">
+        <div class="intro">
+          <h1>{profile.role}<span class="cursor"></span></h1>
+          <p>{profile.intro}</p>
+          <p class="hero-credentials">Former intern at ParagonCorp &amp; Containder · AI &amp; Data Science minor</p>
+          <div class="actions">
+            <a href="#projects" class="button primary">View projects <Icon name="down" size={18} /></a>
+            <a href="#contact" class="button">Get in touch <Icon name="arrow" size={18} /></a>
+          </div>
+        </div>
+        <Monitor photos={channels.photos} />
+      </section>
+
+      <Projects />
+
+      <section id="about" class="about">
+        <div>
+          <h2>About me</h2>
+          <p>{profile.bio}</p>
+          <ul class="skills" aria-label="Technical skills">
+            {profile.skills.map((skill) => <li>{skill}</li>)}
+          </ul>
+          <div class="history education">
+            <h2>Education</h2>
+            {background.filter(item => item.section === 'Education').map((item) => (
+              <div>
+                <div class="meta"><span>{item.dates}</span></div>
+                <h3>{item.title}</h3>
+                <p>{item.organization}</p>
+                <p class="history-detail">{item.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="history">
+          <h2>Experience</h2>
+          {background.filter(item => item.section === 'Experience').map((item) => (
+            <div>
+              <div class="meta"><span>{item.dates}</span></div>
+              <h3>{item.title}</h3>
+              <p>{item.organization}</p>
+              <p class="history-detail">{item.detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="achievements">
+        <h2>Selected achievements</h2>
+        <div class="achievement-list">
+          {achievements.map((item) => (
+            <article>
+              <h3>{item.title}</h3>
+              <p>{item.detail}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="contact">
+        <h2>Get in touch</h2>
+        <div class="contact-row">
+          <a class="email" href={`mailto:${profile.email}`}>{profile.email} <Icon name="arrow" size={36} /></a>
+          <button class="copy" aria-label="Copy email address" title="Copy email address">
+            <Icon name="copy" />
+            <Icon name="check" />
+          </button>
+          <span class="copy-status" role="status"></span>
+        </div>
+        {profile.github && <a class="social" href={profile.github}>GitHub <Icon name="arrow" size={16} /></a>}
+        {profile.linkedin && <a class="social" href={profile.linkedin}>LinkedIn <Icon name="arrow" size={16} /></a>}
+      </section>
+    </main>
+    <footer>
+      <span>© {new Date().getFullYear()} {profile.name}{profile.sample && ' · Sample portfolio'}</span>
+      <button data-dialog="credits" aria-haspopup="dialog">Photo credits</button>
+      <a href="#top">Back to top <Icon name="up" size={16} /></a>
+    </footer>
+  </div>
+  <Resume />
+  <PhotoCredits examples={channels.examples} />
 </Layout>
+
+<script>
+  const menu = document.querySelector<HTMLButtonElement>('.menu')!;
+  const nav = document.querySelector('nav')!;
+  menu.addEventListener('click', () => {
+    menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
+  });
+  nav.addEventListener('click', () => menu.setAttribute('aria-expanded', 'false'));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      menu.setAttribute('aria-expanded', 'false');
+      menu.focus();
+    }
+  });
+
+  const copy = document.querySelector<HTMLButtonElement>('.copy')!;
+  const status = document.querySelector('.copy-status')!;
+  const email = document.querySelector<HTMLAnchorElement>('.email')!;
+  let reset: number;
+  copy.addEventListener('click', async () => {
+    window.clearTimeout(reset);
+    try {
+      await navigator.clipboard.writeText(email.innerText.trim());
+      copy.classList.add('copied');
+      status.textContent = 'Copied';
+    } catch {
+      status.textContent = 'Select the address to copy it manually.';
+    }
+    reset = window.setTimeout(() => {
+      status.textContent = '';
+      copy.classList.remove('copied');
+    }, 2500);
+  });
+</script>

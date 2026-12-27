@@ -1,0 +1,75 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  examples: boolean;
+}
+
+const photos = [
+  {
+    title: 'Tvm-md-3-prevga-monitor-front',
+    author: 'Pratyeka',
+    license: 'CC BY-SA 4.0',
+    terms: 'licenses/by-sa/4.0',
+  },
+  {
+    title: 'Container ship NYK Themis at the Port of Los Angeles',
+    author: 'Downtowngal',
+    license: 'CC BY-SA 4.0',
+    terms: 'licenses/by-sa/4.0',
+  },
+  {
+    title: 'Air bubbles inside a piece of glass',
+    author: 'photophilde',
+    license: 'CC BY-SA 2.0',
+    terms: 'licenses/by-sa/2.0',
+  },
+  {
+    title: 'Pen-writing-notes-studying',
+    author: 'Tookapic',
+    license: 'CC0',
+    terms: 'publicdomain/zero/1.0',
+  },
+  {
+    title: 'Metal movable type',
+    author: 'Willi Heidelbach',
+    license: 'CC BY 2.5',
+    terms: 'licenses/by/2.5',
+  },
+];
+const samples = [
+  { title: 'Adams The Tetons and the Snake River', author: 'Ansel Adams' },
+  { title: 'Aldrin Apollo 11', author: 'Neil Armstrong / NASA' },
+  { title: 'Angels Gate light', author: 'U.S. Coast Guard' },
+];
+---
+<dialog id="credits" aria-labelledby="credits-title">
+  <article>
+    <div class="dialog-top">
+      <h2 id="credits-title">Photo credits</h2>
+      <form method="dialog"><button aria-label="Close credits"><Icon name="close" /></button></form>
+    </div>
+    <p>These Wikimedia Commons photos were cropped and dithered in purple and white. The monitor was also cut out to frame the slideshow. Each adaptation uses the license listed below.</p>
+    <ul>
+      {photos.map((photo) => (
+        <li>
+          <a href={`https://commons.wikimedia.org/wiki/File:${photo.title.replaceAll(' ', '_')}.jpg`}>{photo.title}</a>
+          <p>{photo.author} · <a href={`https://creativecommons.org/${photo.terms}/`}>{photo.license}</a></p>
+        </li>
+      ))}
+      {Astro.props.examples && samples.map((photo) => (
+        <li>
+          <a href={`https://commons.wikimedia.org/wiki/File:${photo.title.replaceAll(' ', '_')}.jpg`}>{photo.title}</a>
+          <p>{photo.author} · Public domain</p>
+        </li>
+      ))}
+    </ul>
+  </article>
+</dialog>
+<style>
+  h2 { margin: 0; }
+  ul { list-style: none; padding: 0; }
+  li { border-top: 1px solid; padding-top: 12px; margin-top: 18px; }
+  li p { margin-top: 6px; font: 14px var(--mono); }
+  a { text-decoration: underline; text-underline-offset: .2em; }
+</style>

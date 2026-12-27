@@ -1,0 +1,86 @@
+---
+interface Props {
+  photos: string[];
+}
+
+const { photos } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<button class="monitor" aria-label="Switch to next channel" disabled={photos.length < 2}>
+  <span class="screen">
+    {photos.map((src, i) => (
+      <img {src} width="320" height="224" hidden={i !== 0} alt="" />
+    ))}
+    <canvas width="320" height="224" hidden></canvas>
+  </span>
+  <img class="frame" src={`${base}/computer.png`} width="640" height="503" alt="" fetchpriority="high" />
+  <span class="spark large"></span>
+  <span class="spark small"></span>
+  <span class="spark medium"></span>
+</button>
+
+<script>
+  import { createTuner } from '../lib/tuning';
+
+  const channelInterval = 2500;
+
+  function setupChannels(monitor: HTMLButtonElement) {
+    const photos = monitor.querySelectorAll<HTMLImageElement>('.screen img');
+    if (photos.length < 2) return;
+
+    const tuner = createTuner(monitor.querySelector('canvas')!);
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let index = 0;
+    let timer: number;
+
+    function schedule() {
+      window.clearTimeout(timer);
+      if (motion.matches || document.hidden) {
+        tuner.stop();
+        return;
+      }
+      timer = window.setTimeout(change, channelInterval);
+    }
+
+    function change() {
+      const previous = photos[index];
+      index = (index + 1) % photos.length;
+      previous.hidden = true;
+      photos[index].hidden = false;
+      if (!motion.matches) tuner.tune(previous, photos[index], index);
+      schedule();
+    }
+
+    monitor.addEventListener('click', change);
+    motion.addEventListener('change', schedule);
+    document.addEventListener('visibilitychange', schedule);
+    schedule();
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('.monitor').forEach(setupChannels);
+</script>
+
+<style>
+  .monitor { position: relative; width: 94%; max-width: 534px; margin-inline: auto; }
+  .monitor:disabled { cursor: default; }
+  .frame { width: 100%; height: auto; position: relative; }
+  img, canvas { image-rendering: pixelated; }
+  /* The frame's transparent glass sits between (98,128) and (491,407). */
+  .screen {
+    position: absolute;
+    inset: 24% 22% 18% 14%;
+    overflow: hidden;
+    background: var(--ink);
+  }
+  .screen img, canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .screen img[hidden] { display: none; }
+  .screen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(transparent 0 2px, rgb(50 0 140 / 10%) 2px 3px);
+  }
+  @media (max-width: 760px) {
+    .monitor { width: min(100%, 380px); }
+  }
+</style>

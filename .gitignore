@@ -22,3 +22,10 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Local source and reference files
+/Resume.pdf
+/image.png
+/src/assets/channels/examples/cat.png
+/src/assets/channels/examples/itb.png
+/src/assets/channels/examples/me.png

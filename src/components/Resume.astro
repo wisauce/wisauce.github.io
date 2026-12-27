@@ -1,0 +1,55 @@
+---
+import Icon from './Icon.astro';
+import { background, profile, projects, achievements } from '../data/portfolio';
+---
+<dialog id="resume" aria-labelledby="resume-title">
+  <article>
+    <div class="dialog-top">
+      <span>{profile.sample ? 'Sample résumé' : 'Résumé'}</span>
+      <form method="dialog"><button aria-label="Close résumé"><Icon name="close" /></button></form>
+    </div>
+    <h2 id="resume-title">{profile.name}</h2>
+    <p>{profile.role} · <a href={`mailto:${profile.email}`}>{profile.email}</a></p>
+    {background.map((item) => (
+      <section>
+        <h3>{item.section}</h3>
+        <strong>{item.title} · {item.organization}</strong>
+        <p>{item.dates}</p>
+        <p>{item.detail}</p>
+      </section>
+    ))}
+    <h3>Technical skills</h3>
+    <p>{profile.skills.join(' · ')}</p>
+    <h3>Selected projects</h3>
+    {projects.map((project) => <p><strong>{project.name}</strong> — {project.summary}</p>)}
+    <h3>Selected achievements</h3>
+    {achievements.map((item) => <p><strong>{item.title}</strong> — {item.detail}</p>)}
+    <button class="button primary print">Print / Save PDF</button>
+  </article>
+</dialog>
+<script>
+  document.querySelector('.print')!.addEventListener('click', () => window.print());
+</script>
+<style>
+  .print { margin-top: 24px; }
+  strong { font-weight: 600; }
+  p + p { margin-top: 6px; }
+  @media print {
+    :global(body:has(#resume[open]) .page), button { display: none; }
+    #resume[open] {
+      display: block;
+      position: static;
+      max-height: none;
+      overflow: visible;
+      width: 100%;
+      color: black;
+      border: none;
+      font-size: 10pt;
+    }
+    #resume::backdrop { background: transparent; }
+    article { padding: 0; }
+    h3 { margin: 14px 0 5px; font-size: 13pt; }
+    h2 { font-size: 22pt; }
+    .dialog-top { margin-bottom: 6px; }
+  }
+</style>
