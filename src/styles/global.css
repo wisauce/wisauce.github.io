@@ -84,7 +84,11 @@ main > section:not(.hero) { border-top: 1px solid; padding: 46px 0 68px; }
 .about h2 { margin-bottom: 24px; }
 .about p { font-size: 19px; max-width: 28em; letter-spacing: -.02em; }
 .skills { display: flex; gap: 8px; flex-wrap: wrap; padding: 0; margin-top: 22px; list-style: none; }
-.skills li { border: 1px solid; padding: 6px 10px; font: 14px var(--mono); }
+.skills li { display: inline-flex; align-items: center; gap: 8px; border: 1px solid; padding: 6px 10px; font: 14px var(--mono); }
+.skill-icon { width: 16px; height: 16px; flex: none; }
+.history p.company { display: flex; align-items: center; gap: 10px; }
+.company-icon { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border: 1px solid var(--ink); font: 600 15px var(--mono); }
+.company-icon img { width: 100%; height: 100%; object-fit: contain; }
 .history > div + div { margin-top: 24px; border-top: 1px solid; padding-top: 24px; }
 .meta, .dialog-top, footer { font: 14px var(--mono); }
 .history h3 { margin: 12px 0 4px; }

@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import SkillIcon from './SkillIcon.astro';
 import { projects, profile } from '../data/portfolio';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -41,7 +42,7 @@ const number = (n: number) => String(n).padStart(2, '0');
         <form method="dialog"><button aria-label="Close project"><Icon name="close" /></button></form>
       </div>
       <h2 id={`title-${i}`}>{project.name}</h2>
-      <ul class="skills">{project.stack.map((skill) => <li>{skill}</li>)}</ul>
+      <ul class="skills">{project.stack.map((skill) => <li><SkillIcon name={skill} />{skill}</li>)}</ul>
       <h3>Problem</h3><p>{project.problem}</p>
       <h3>What I built</h3><p>{project.approach}</p>
       {project.evaluation && <><h3>Outcome</h3><p>{project.evaluation}</p></>}
