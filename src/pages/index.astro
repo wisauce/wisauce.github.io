@@ -73,7 +73,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
             <div>
               <div class="meta"><span>{item.dates}</span></div>
               <h3>{item.title}</h3>
-              <p class="company"><span class="company-icon" aria-hidden="true">{item.organization === 'Containder' ? 'C' : <img src={`${base}/company/${item.organization === 'ParagonCorp' ? 'paragon' : 'byu'}.png`} alt="" />}</span>{item.organization}</p>
+              <p class="company"><span class="company-icon" aria-hidden="true"><img src={`${base}/company/${item.organization === 'ParagonCorp' ? 'paragon' : item.organization === 'Containder' ? 'containder' : 'byu'}.png`} alt="" /></span>{item.organization}</p>
               <p class="history-detail">{item.detail}</p>
             </div>
           ))}
