@@ -114,7 +114,7 @@ export const projects: Project[] = [
     name: 'CineGPT',
     image: 'bubbles.png',
     category: 'NLP · Fine-tuning',
-    summary: 'Movie reviews and ratings generated from transcripts using a fine-tuned language model.',
+    summary: 'Movie reviews and ratings from transcripts using Qwen3-8B fine-tuned with QLoRA.',
     stack: ['NLP', 'Qwen3-8B', 'QLoRA'],
     problem: 'Generate movie reviews and ratings from movie transcripts.',
     approach: 'Developed an NLP pipeline and fine-tuned Qwen3-8B with QLoRA to generate Metacritic-style movie reviews.',
