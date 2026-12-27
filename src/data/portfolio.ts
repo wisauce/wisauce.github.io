@@ -80,7 +80,7 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    name: 'PAKTA',
+    name: 'PAKTA · IFEST',
     image: 'harbor.png',
     category: 'Generative AI · RAG',
     summary: 'AI contract drafting and risk validation for PT Pelindo, cutting task completion time by 60%.',
@@ -102,7 +102,7 @@ export const projects: Project[] = [
     code: 'https://github.com/dasarpemrograman/iabisa',
   },
   {
-    name: 'Neural Networks from Scratch',
+    name: 'Deep Learning from Scratch',
     image: 'type.png',
     category: 'Deep Learning',
     summary: 'A custom NumPy autograd engine with CNN, RNN, and LSTM implementations.',
@@ -111,15 +111,12 @@ export const projects: Project[] = [
     approach: 'Implemented a custom automatic differentiation engine to simulate backpropagation, along with sequence models and the Adam optimizer.',
   },
   {
-    name: 'Ganesha Exhibition Program',
+    name: 'CineGPT',
     image: 'bubbles.png',
-    category: 'Software Engineering',
-    summary: 'Interactive exhibition software serving 250+ visitors, with real-time voting and messaging.',
-    stack: ['React', 'Redis', 'ShadCN'],
-    problem: 'The exhibition needed interactive software to engage visitors across multiple sections.',
-    approach: 'Led a team of designers and engineers, built sequential dialogue rendering and auto-scrolling, and developed a serverless Redis backend to track voting.',
-    evaluation: 'Deployed production-ready applications that served more than 250 visitors.',
-    code: 'https://github.com/wisauce/GEP-Interactive-App',
-    demo: 'https://gep-interactive-app-eta.vercel.app',
+    category: 'NLP · Fine-tuning',
+    summary: 'Movie reviews and ratings generated from transcripts using a fine-tuned language model.',
+    stack: ['NLP', 'Qwen3-8B', 'QLoRA'],
+    problem: 'Generate movie reviews and ratings from movie transcripts.',
+    approach: 'Developed an NLP pipeline and fine-tuned Qwen3-8B with QLoRA to generate Metacritic-style movie reviews.',
   },
 ];
