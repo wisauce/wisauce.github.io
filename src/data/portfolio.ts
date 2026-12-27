@@ -18,7 +18,7 @@ export const background = [
     title: 'Software Engineer Intern',
     organization: 'ParagonCorp',
     dates: 'Jun 2026 – Present',
-    detail: 'Led a proof of concept for AI tax rate validation valued at over Rp400 million. Built invoice extraction and hybrid rule-based and LLM classification pipelines using AWS Textract and Pydantic.',
+    detail: 'Led an AI tax validation proof of concept valued at over Rp400 million and built a custom agentic retrieval harness for a software documentation chatbot.',
   },
   {
     section: 'Experience',
