@@ -80,8 +80,8 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    name: 'PAKTA · IFEST',
-    image: 'harbor.png',
+    name: 'PAKTA',
+    image: 'pakta.png',
     category: 'Generative AI · RAG',
     summary: 'AI contract drafting and risk validation for PT Pelindo, cutting task completion time by 60%.',
     stack: ['RAG', 'React', 'PostgreSQL'],
@@ -92,7 +92,7 @@ export const projects: Project[] = [
   },
   {
     name: 'IABISA',
-    image: 'notes.png',
+    image: 'iabisa.png',
     category: 'Agentic AI · Data',
     summary: 'No-code analytics and forecasting with natural-language queries and AI-generated dashboards.',
     stack: ['Agentic AI', 'PostgreSQL', 'Machine Learning', 'SSE'],
@@ -103,7 +103,7 @@ export const projects: Project[] = [
   },
   {
     name: 'Deep Learning from Scratch',
-    image: 'type.png',
+    image: 'deep-learning.png',
     category: 'Deep Learning',
     summary: 'A custom NumPy autograd engine with MLP, CNN, RNN, and LSTM implementations.',
     stack: ['Python', 'NumPy', 'Autograd', 'Adam'],
@@ -112,7 +112,7 @@ export const projects: Project[] = [
   },
   {
     name: 'CineGPT',
-    image: 'bubbles.png',
+    image: 'cinegpt.png',
     category: 'NLP · Fine-tuning',
     summary: 'Movie reviews and ratings from transcripts using Qwen3-8B fine-tuned with QLoRA.',
     stack: ['NLP', 'Qwen3-8B', 'QLoRA'],
