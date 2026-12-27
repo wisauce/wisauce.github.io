@@ -1,8 +1,10 @@
 export const profile = {
   sample: false,
   name: 'Wisa Ahmaduta Dinutama',
-  role: 'AI Engineer',
-  intro: "Hi, I'm Wisa, an Information Systems student at ITB, heading to TU Delft for a Computer Science exchange. I train AI models and build software.",
+  role: 'Information Systems Student',
+  shortName: 'Wisa',
+  educationIntro: 'an Information Systems student at ITB, heading to TU Delft for a Computer Science exchange.',
+  intro: 'I train AI models and build software.',
   bio: 'I work across applied AI, data science, and software engineering, with experience in document intelligence, computer vision, and agentic systems. I enjoy taking a problem from technical feasibility to a working product.',
   email: 'wiseowisa@gmail.com',
   github: 'https://github.com/wisauce',
