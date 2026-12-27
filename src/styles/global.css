@@ -31,7 +31,8 @@ header { min-height: 88px; border-bottom: 1px solid; }
 .brand { gap: 12px; font-size: 25px; letter-spacing: -.055em; font-weight: 600; }
 .brand:hover { text-decoration: none; }
 .brand img { transition: transform .35s; }
-.brand:hover img { transform: rotate(90deg); }
+.brand:hover img { animation: spin 1.2s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
 nav { gap: clamp(24px, 3vw, 50px); font-size: 17px; letter-spacing: -.025em; }
 .menu { display: none; }
 .button {
@@ -155,5 +156,6 @@ dialog small { display: block; margin-top: 26px; font: 13px var(--mono); }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
+  .brand:hover img { animation: none; }
 }
 
