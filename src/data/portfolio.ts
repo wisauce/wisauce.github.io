@@ -5,11 +5,11 @@ export const profile = {
   shortName: 'Wisa',
   educationIntro: 'an Information Systems and Technology student at ITB',
   intro: 'I train AI models and build software.',
-  bio: 'I work across applied AI, data science, and software engineering, with experience in document intelligence, computer vision, and agentic systems. I enjoy taking a problem from technical feasibility to a working product.',
+  bio: 'I’m a software engineer working across applied AI and data science, specializing in document intelligence and agentic systems. I also bring a strong product perspective, taking ideas from technical feasibility to working software people actually use.',
   email: 'wiseowisa@gmail.com',
   github: 'https://github.com/wisauce',
   linkedin: 'https://www.linkedin.com/in/wisaahmaduta/',
-  skills: ['Python', 'PyTorch', 'YOLO', 'OpenCV', 'scikit-learn', 'FastAPI', 'PostgreSQL', 'Docker', 'TypeScript', 'AWS Textract'],
+  skills: ['Python', 'TypeScript', 'Go', 'PyTorch', 'YOLO', 'OpenCV', 'scikit-learn', 'React', 'FastAPI', 'PostgreSQL', 'Docker'],
 };
 
 export const background = [
@@ -25,7 +25,7 @@ export const background = [
     title: 'AI Engineer Intern',
     organization: 'Containder',
     dates: 'May – Jul 2025',
-    detail: 'Developed an object detection system using YOLO and OpenCV for waste management and reduced hardware production costs by approximately 70% through architecture and data-flow changes.',
+    detail: 'Developed an object detection system using YOLO and OpenCV for waste management and reduced hardware production costs by approximately 70% through architecture changes.',
   },
   {
     section: 'Experience',
@@ -52,15 +52,15 @@ export const background = [
 
 export const achievements = [
   {
-    title: 'Outstanding Student · University of Tokyo GCI',
-    detail: 'Selected as one of 27 outstanding students from 7,700+ participants. Placed third in a Kaggle House Credit competition using ensemble learning and feature engineering.',
+    title: 'Outstanding Student · GCI UTokyo',
+    detail: 'Chosen as one of 27 outstanding students from 7,700+ participants, and placed third in an internal Kaggle competition. Learned machine learning directly at the University of Tokyo, applying ensemble learning and feature engineering.',
   },
   {
-    title: 'GEMASTIK 2026 · National Data Mining Finalist',
-    detail: 'Top 20 of 332 teams. Co-authored a paper on remote sensing for mangrove blue carbon measurement, reporting, and verification.',
+    title: 'National Data Mining Finalist · GEMASTIK 2026',
+    detail: 'Top 20 of 332 teams from prestigious universities across Indonesia. Co-authored a paper on a CNN-based approach for remote sensing of mangrove blue carbon measurement, reporting, and verification.',
   },
   {
-    title: 'Global Startup Hackathon 2026 · Silver Medal',
+    title: 'Silver Medal · Global Startup Hackathon Chung-Ang University 2026',
     detail: 'Built an AI-powered indoor navigation system with an inclusive AR interface at the Chung-Ang University hackathon.',
   },
 ];
@@ -83,11 +83,11 @@ export const projects: Project[] = [
     name: 'PAKTA',
     image: 'pakta.png',
     category: 'Generative AI · RAG',
-    summary: 'AI contract drafting and risk validation for PT Pelindo, cutting task completion time by 60%.',
+    summary: 'AI contract drafting and risk validation for PT Pelindo.',
     stack: ['RAG', 'React', 'PostgreSQL'],
     problem: 'Contract drafting and review require checking mandatory elements and identifying risk within documents.',
     approach: 'Built an AI drafting assistant with a rich text editor and a risk validation engine that detects missing contractual elements and calculates risk levels.',
-    evaluation: 'Third place at the IFEST Hackathon. The drafting workflow reduced task completion time by 60%.',
+    evaluation: 'Third place at the IFEST Hackathon.',
     code: 'https://github.com/faawibowo/PAKTA',
   },
   {
@@ -106,9 +106,9 @@ export const projects: Project[] = [
     image: 'deep-learning.png',
     category: 'Deep Learning',
     summary: 'A custom NumPy autograd engine with MLP, CNN, RNN, and LSTM implementations.',
-    stack: ['Python', 'NumPy', 'Autograd', 'Adam'],
+    stack: ['Python', 'NumPy', 'Autograd'],
     problem: 'Understand the internals of deep learning by implementing its core training and sequence-modeling operations.',
-    approach: 'Implemented a custom automatic differentiation engine to simulate backpropagation, along with sequence models and the Adam optimizer.',
+    approach: 'Implemented a custom automatic differentiation engine to simulate backpropagation, along with sequence models.'
   },
   {
     name: 'CineGPT',

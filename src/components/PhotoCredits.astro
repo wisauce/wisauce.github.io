@@ -5,7 +5,14 @@ interface Props {
   examples: boolean;
 }
 
-const photos = [
+type Photo = {
+  title: string;
+  file?: string;
+  author: string;
+  license: string;
+  terms: string;
+};
+const photos: Photo[] = [
   {
     title: 'Tvm-md-3-prevga-monitor-front',
     author: 'Pratyeka',
@@ -25,16 +32,11 @@ const photos = [
     terms: 'publicdomain/zero/1.0',
   },
   {
-    title: 'Computer chips circuits boards',
-    author: 'Jon Sullivan',
-    license: 'Public domain',
-    terms: 'publicdomain/mark/1.0',
-  },
-  {
-    title: 'Filmprojector',
-    author: 'Argonauta-fx',
-    license: 'CC BY 2.0',
-    terms: 'licenses/by/2.0',
+    title: 'Movie Projector',
+    file: 'Movie_Projector.png',
+    author: 'Pixabay user 8385',
+    license: 'CC0',
+    terms: 'publicdomain/zero/1.0',
   },
 ];
 const samples = [
@@ -53,7 +55,7 @@ const samples = [
     <ul>
       {photos.map((photo) => (
         <li>
-          <a href={`https://commons.wikimedia.org/wiki/File:${photo.title.replaceAll(' ', '_')}.jpg`}>{photo.title}</a>
+          <a href={`https://commons.wikimedia.org/wiki/File:${photo.file ?? `${photo.title.replaceAll(' ', '_')}.jpg`}`}>{photo.title}</a>
           <p>{photo.author} · <a href={`https://creativecommons.org/${photo.terms}/`}>{photo.license}</a></p>
         </li>
       ))}

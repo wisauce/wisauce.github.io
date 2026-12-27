@@ -8,7 +8,7 @@ const number = (n: number) => String(n).padStart(2, '0');
 ---
 <section id="projects">
   <div class="section-head">
-    <h2>Selected projects <sup>({number(projects.length)})</sup></h2>
+    <h2>Projects <sup>({number(projects.length)})</sup></h2>
     <div class="switch" role="group" aria-label="Project layout">
       <button aria-label="Grid view" aria-pressed="true" data-view="grid">
         <Icon name="grid" size={17} /><span>Grid</span>
@@ -21,7 +21,7 @@ const number = (n: number) => String(n).padStart(2, '0');
   <div class="projects" data-layout="grid">
     {projects.map((project, i) => (
       <button class="project" data-dialog={`project-${i}`} aria-haspopup="dialog" aria-label={`Read about ${project.name}`}>
-        <span class="photo"><img src={`${base}/${project.image}`} width="464" height="260" alt="" loading="lazy" /></span>
+        <span class="photo"><img src={`${base}/${project.image}`} width="464" height="260" alt="" loading={i >= 2 ? 'lazy' : 'eager'} decoding="async" /></span>
         <span class="info">
           <span class="index">{number(i + 1)}</span>
           <span class="title">{project.name}</span>

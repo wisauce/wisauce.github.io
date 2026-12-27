@@ -68,16 +68,6 @@ h1 strong { font-weight: 900; }
 .intro p { margin-top: 28px; font-size: clamp(18px, 1.55vw, 23px); max-width: 25em; letter-spacing: -.024em; line-height: 1.42; }
 .actions { gap: 14px; margin-top: 30px; }
 .photo img { image-rendering: pixelated; }
-.spark {
-  position: absolute;
-  background: var(--ink);
-  width: 8%;
-  aspect-ratio: 1;
-  clip-path: polygon(44% 0,56% 0,56% 22%,67% 22%,67% 33%,78% 33%,78% 44%,100% 44%,100% 56%,78% 56%,78% 67%,67% 67%,67% 78%,56% 78%,56% 100%,44% 100%,44% 78%,33% 78%,33% 67%,22% 67%,22% 56%,0 56%,0 44%,22% 44%,22% 33%,33% 33%,33% 22%,44% 22%);
-}
-.large { top: 10%; left: -8%; }
-.small { top: 4%; left: 0; width: 3.8%; }
-.medium { top: 68%; right: -6%; width: 6%; }
 
 main > section:not(.hero) { border-top: 1px solid; padding: 46px 0 68px; }
 .about { display: grid; grid-template-columns: 1fr 1fr; gap: 5%; }
@@ -167,12 +157,3 @@ dialog small { display: block; margin-top: 26px; font: 13px var(--mono); }
   *, *::before, *::after { transition: none !important; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .monitor:hover .spark { animation: twinkle .6s ease-in-out; }
-  .monitor:hover .small { animation-delay: .1s; }
-  .monitor:hover .medium { animation-delay: .2s; }
-  @keyframes twinkle {
-    50% { transform: rotate(45deg) scale(1.25); }
-    100% { transform: rotate(90deg); }
-  }
-}
