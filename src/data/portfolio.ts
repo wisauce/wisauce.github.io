@@ -105,7 +105,7 @@ export const projects: Project[] = [
     name: 'Deep Learning from Scratch',
     image: 'type.png',
     category: 'Deep Learning',
-    summary: 'A custom NumPy autograd engine with CNN, RNN, and LSTM implementations.',
+    summary: 'A custom NumPy autograd engine with MLP, CNN, RNN, and LSTM implementations.',
     stack: ['Python', 'NumPy', 'Autograd', 'Adam'],
     problem: 'Understand the internals of deep learning by implementing its core training and sequence-modeling operations.',
     approach: 'Implemented a custom automatic differentiation engine to simulate backpropagation, along with sequence models and the Adam optimizer.',
