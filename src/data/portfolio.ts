@@ -17,7 +17,7 @@ export const background = [
     section: 'Experience',
     title: 'Software Engineer Intern',
     organization: 'ParagonCorp',
-    dates: 'Jun – Nov 2026',
+    dates: 'Jun 2026 – Present',
     detail: 'Led a proof of concept for AI tax rate validation valued at over Rp400 million. Built invoice extraction and hybrid rule-based and LLM classification pipelines using AWS Textract and Pydantic.',
   },
   {
@@ -29,10 +29,10 @@ export const background = [
   },
   {
     section: 'Experience',
-    title: 'Project Manager',
-    organization: 'Inkubator IT',
-    dates: 'Sep 2024 – Apr 2026',
-    detail: 'Led software projects across industries with a combined value above Rp20 million, covering requirements, architecture, testing, and delivery.',
+    title: 'Project Consultant',
+    organization: 'by.U',
+    dates: 'Apr – Aug 2025',
+    detail: 'Assessed technical feasibility and analyzed UX and technical constraints to recommend improvements to the by.U mobile app.',
   },
   {
     section: 'Education',
